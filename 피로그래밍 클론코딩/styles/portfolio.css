@@ -1,0 +1,73 @@
+.card_list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.project {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.thumb {
+    width: 150px;
+    height: 110px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.thumb img {
+    width: 100%;
+    padding: 10px 20px;
+}
+
+.text h3 {
+    font-size: 22px;
+    font-weight: normal;
+}
+
+.text p {
+    color: #c6c6c6;
+    margin: 6px 0 18px;
+}
+
+.members {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.members span {
+    background: #8a8a8a;
+    color: black;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.members .leader {
+    background: #2188b6;
+    color: white;
+}
+
+@media (max-width: 650px) {
+    .card {
+        padding-top: 40px;
+    }
+    .project {
+        flex-direction: column;
+        text-align: center;
+    }
+    .thumb {
+        width: 250px;
+        height: 160px;
+    }
+    .members {
+        justify-content: center;
+    }
+}

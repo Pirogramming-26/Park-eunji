@@ -1,0 +1,57 @@
+.pic {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.intro {
+    margin-top: 16px;
+}
+
+.name {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.major {
+    display: inline-block;
+    background: #2188b6;
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.non {
+    background: #c54422;
+}
+
+.card_list {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 900px) {
+    .card_list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .card_list {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,223 @@
+@font-face {
+    font-family: "Nexon";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON%20Lv1%20Gothic%20OTF.woff") format("woff");
+}
+
+body {
+    background: black;
+    color: white;
+    font-family: "Nexon", sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: linear-gradient(black 40%, rgba(0, 0, 0, 0.8) 70%, transparent);
+}
+
+.menu {
+    display: flex;
+    flex-direction: row;
+    gap: 26px;
+    font-size: 18px;
+    font-weight: 700;
+    padding-right: 5px;
+}
+
+.selected {
+    color: #0bec12;
+}
+
+main {
+    padding: 90px 40px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    height: 40px;
+}
+
+.title h2 {
+    font-size: 22px;
+}
+
+.title div {
+    width: 50px;
+}
+
+.card {
+    background: #333;
+    padding: 16px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.more div {
+    width: 20px;
+    height: 2px;
+    background: #8f8f8f;
+}
+
+.more {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 18px;
+    right: 16px;
+    gap: 5px;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card:hover .more div:nth-child(1) {
+    width: 10px;
+}
+
+.card:hover .more div:nth-child(3) {
+    width: 10px;
+    margin-left: auto;
+}
+
+.card, .card img, .more div {
+    transition: 0.3s;
+}
+
+.menu_btn {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu_btn div {
+    width: 30px;
+    height: 3px;
+    background: white;
+}
+
+.menu_btn div:nth-child(1) {
+    width: 15px;
+}
+
+.menu_btn div:nth-child(3) {
+    width: 22px;
+}
+
+footer {
+    background: #333;
+    padding: 40px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+.footer_in {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 100px;
+}
+
+.contact a {
+    padding: 7px 0;
+}
+
+.icons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon img {
+    width: 21px;
+}
+
+.footer_menu {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+}
+
+.footer_menu li {
+    padding: 0 20px;
+    border-right: 1px solid #606060;
+}
+
+.footer_menu li:last-child {
+    border-right: none;
+}
+
+.copy {
+    background: #2a2a2a;
+    color: white;
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+}
+
+@media (max-width: 1020px) {
+    .footer_in {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .contact {
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer_menu {
+        display: none;
+    }
+    .menu {
+        display: none;
+    }
+    .menu_btn {
+        display: flex;
+    }
+    header {
+        padding: 20px 16px;
+    }
+    header img {
+        width: 30px;
+    }
+    main {
+        padding: 70px 16px 0;
+    }
+}
