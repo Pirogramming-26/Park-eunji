@@ -1,0 +1,19 @@
+{% extends 'reviews/base.html' %}
+
+{% block content %}
+<h2>{{ director.name }} 감독의 영화</h2>
+{% if reviews %}
+<ul class="cards">
+    {% for review in reviews %}
+    <li class="card">
+        <h2><a href="{% url 'review_detail' review.pk %}">{{ review.title }}</a></h2>
+        <p><span class="label">개봉년도</span> {{ review.release_year }}년</p>
+        <p><span class="label">장르</span> {{ review.get_genre_display }}</p>
+        <p><span class="label">별점</span> {{ review.rating }}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>등록된 영화가 없습니다.</p>
+{% endif %}
+{% endblock %}
