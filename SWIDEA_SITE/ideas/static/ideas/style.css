@@ -205,3 +205,24 @@ main {
     min-width: 24px;
     text-align: center;
 }
+
+.sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sort select,
+.sort button {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+}
+
+.sort button {
+    cursor: pointer;
+}
