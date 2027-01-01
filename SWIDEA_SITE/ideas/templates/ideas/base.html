@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SWIDEA</title>
+    <title>My SW Idea Manage</title>
     <link rel="stylesheet" href="{% static 'ideas/style.css' %}">
     <script src="{% static 'ideas/app.js' %}" defer></script>
 </head>
 <body data-csrf="{{ csrf_token }}" data-login-url="{% url 'login' %}">
     <header>
-        <a class="logo" href="{% url 'idea_list' %}"><strong>SWIDEA</strong></a>
+        <a class="logo" href="{% url 'idea_list' %}">My <strong>SW Idea</strong> Manage</a>
         <nav>
             <a href="{% url 'idea_list' %}">아이디어 목록</a>
             <a href="{% url 'idea_create' %}">아이디어 등록</a>

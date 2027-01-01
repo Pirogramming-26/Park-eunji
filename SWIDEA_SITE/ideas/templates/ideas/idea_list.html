@@ -4,13 +4,12 @@
 <h1>아이디어 목록</h1>
 <form class="sort" method="get">
     <label for="sort">정렬</label>
-    <select id="sort" name="sort">
+    <select id="sort" name="sort" autocomplete="off" onchange="this.form.submit()">
         <option value="latest" {% if sort == 'latest' %}selected{% endif %}>최신순</option>
         <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>등록순</option>
         <option value="name" {% if sort == 'name' %}selected{% endif %}>이름순</option>
         <option value="star" {% if sort == 'star' %}selected{% endif %}>찜하기순</option>
     </select>
-    <button type="submit">적용</button>
 </form>
 {% if ideas %}
 <ul class="cards">
