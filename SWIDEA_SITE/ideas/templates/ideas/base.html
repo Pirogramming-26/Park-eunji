@@ -9,11 +9,25 @@
 </head>
 <body>
     <header>
-        <strong class="logo">SWIDEA</strong>
+        <a class="logo" href="{% url 'idea_list' %}"><strong>SWIDEA</strong></a>
         <nav>
+            <a href="{% url 'idea_list' %}">아이디어 목록</a>
+            <a href="{% url 'idea_create' %}">아이디어 등록</a>
             <a href="{% url 'devtool_list' %}">개발툴 목록</a>
             <a href="{% url 'devtool_create' %}">개발툴 등록</a>
         </nav>
+        <div class="user-menu">
+            {% if user.is_authenticated %}
+            <span>{{ user }}님</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="text-button" type="submit">로그아웃</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}">로그인</a>
+            <a href="{% url 'signup' %}">회원가입</a>
+            {% endif %}
+        </div>
     </header>
     <main>
         {% block content %}{% endblock %}

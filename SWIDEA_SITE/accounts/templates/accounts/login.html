@@ -1,0 +1,10 @@
+{% extends 'ideas/base.html' %}
+
+{% block content %}
+<h1>로그인</h1>
+<form class="form" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="button" type="submit">로그인</button>
+</form>
+{% endblock %}

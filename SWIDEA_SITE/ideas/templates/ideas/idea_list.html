@@ -1,0 +1,20 @@
+{% extends 'ideas/base.html' %}
+
+{% block content %}
+<h1>아이디어 목록</h1>
+{% if ideas %}
+<ul class="cards">
+    {% for idea in ideas %}
+    <li class="card">
+        <img src="{{ idea.image.url }}" alt="">
+        <div class="card-body">
+            <a class="card-title" href="{% url 'idea_detail' idea.pk %}">{{ idea.title }}</a>
+            <p><span class="label">관심도</span> {{ idea.interest }}</p>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>등록된 아이디어가 없습니다.</p>
+{% endif %}
+{% endblock %}

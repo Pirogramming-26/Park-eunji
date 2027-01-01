@@ -12,3 +12,24 @@ class DevTool(models.Model):
     class Meta:
         verbose_name = '개발툴'
         verbose_name_plural = '개발툴'
+
+
+class Idea(models.Model):
+    title = models.CharField('제목', max_length=100)
+    image = models.ImageField('이미지', upload_to='ideas/')
+    content = models.TextField('내용')
+    interest = models.PositiveIntegerField('관심도', default=0)
+    devtool = models.ForeignKey(
+        DevTool,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name='ideas',
+        verbose_name='개발툴',
+    )
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name = '아이디어'
+        verbose_name_plural = '아이디어'

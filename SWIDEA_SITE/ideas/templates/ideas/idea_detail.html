@@ -1,0 +1,24 @@
+{% extends 'ideas/base.html' %}
+
+{% block content %}
+<h1>{{ idea.title }}</h1>
+<img class="detail-image" src="{{ idea.image.url }}" alt="">
+<p><span class="label">관심도</span> {{ idea.interest }}</p>
+<p>
+    <span class="label">개발툴</span>
+    {% if idea.devtool %}
+    <a class="link" href="{% url 'devtool_detail' idea.devtool.pk %}">{{ idea.devtool.name }}</a>
+    {% else %}
+    없음
+    {% endif %}
+</p>
+<div>{{ idea.content|linebreaks }}</div>
+<div class="buttons">
+    <a class="button" href="{% url 'idea_list' %}">목록</a>
+    <a class="button" href="{% url 'idea_update' idea.pk %}">수정</a>
+    <form method="post" action="{% url 'idea_delete' idea.pk %}" onsubmit="return confirm('정말 삭제할까요?')">
+        {% csrf_token %}
+        <button class="button" type="submit">삭제</button>
+    </form>
+</div>
+{% endblock %}
