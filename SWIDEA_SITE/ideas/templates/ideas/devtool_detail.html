@@ -1,0 +1,15 @@
+{% extends 'ideas/base.html' %}
+
+{% block content %}
+<h1>{{ devtool.name }}</h1>
+<p><span class="label">종류</span> {{ devtool.kind }}</p>
+<div>{{ devtool.content|linebreaks }}</div>
+<div class="buttons">
+    <a class="button" href="{% url 'devtool_list' %}">목록</a>
+    <a class="button" href="{% url 'devtool_update' devtool.pk %}">수정</a>
+    <form method="post" action="{% url 'devtool_delete' devtool.pk %}" onsubmit="return confirm('정말 삭제할까요?')">
+        {% csrf_token %}
+        <button class="button" type="submit">삭제</button>
+    </form>
+</div>
+{% endblock %}
