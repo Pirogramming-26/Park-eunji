@@ -1,7 +1,10 @@
 {% extends 'ideas/base.html' %}
 
 {% block content %}
-<h1>{{ idea.title }}</h1>
+<div class="detail-title">
+    <h1>{{ idea.title }}</h1>
+    <button class="star" type="button" data-url="{% url 'idea_star' idea.pk %}" aria-label="찜하기" aria-pressed="{% if starred %}true{% else %}false{% endif %}">★</button>
+</div>
 <img class="detail-image" src="{{ idea.image.url }}" alt="">
 <p><span class="label">관심도</span> {{ idea.interest }}</p>
 <p>

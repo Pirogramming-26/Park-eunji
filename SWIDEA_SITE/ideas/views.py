@@ -1,18 +1,28 @@
 from django.contrib.auth.decorators import login_required
+from django.db.models import F
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from .forms import DevToolForm, IdeaForm
-from .models import DevTool, Idea
+from .models import DevTool, Idea, IdeaStar
 
 
 def idea_list(request):
     ideas = Idea.objects.order_by('-pk')
-    return render(request, 'ideas/idea_list.html', {'ideas': ideas})
+    starred_ids = []
+    if request.user.is_authenticated:
+        starred_ids = request.user.stars.values_list('idea_id', flat=True)
+    context = {'ideas': ideas, 'starred_ids': starred_ids}
+    return render(request, 'ideas/idea_list.html', context)
 
 
 def idea_detail(request, pk):
     idea = get_object_or_404(Idea, pk=pk)
-    return render(request, 'ideas/idea_detail.html', {'idea': idea})
+    starred = False
+    if request.user.is_authenticated:
+        starred = request.user.stars.filter(idea=idea).exists()
+    return render(request, 'ideas/idea_detail.html', {'idea': idea, 'starred': starred})
 
 
 @login_required
@@ -47,6 +57,28 @@ def idea_delete(request, pk):
         idea.delete()
         return redirect('idea_list')
     return redirect('idea_detail', pk=idea.pk)
+
+
+@login_required
+@require_POST
+def idea_star(request, pk):
+    idea = get_object_or_404(Idea, pk=pk)
+    star, created = IdeaStar.objects.get_or_create(user=request.user, idea=idea)
+    if not created:
+        star.delete()
+    return JsonResponse({'starred': created})
+
+
+@login_required
+@require_POST
+def idea_interest(request, pk):
+    idea = get_object_or_404(Idea, pk=pk)
+    if request.POST.get('action') == 'up':
+        Idea.objects.filter(pk=pk).update(interest=F('interest') + 1)
+    elif request.POST.get('action') == 'down':
+        Idea.objects.filter(pk=pk, interest__gt=0).update(interest=F('interest') - 1)
+    idea.refresh_from_db()
+    return JsonResponse({'interest': idea.interest})
 
 
 def devtool_list(request):

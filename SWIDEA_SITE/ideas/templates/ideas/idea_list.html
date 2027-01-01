@@ -6,10 +6,18 @@
 <ul class="cards">
     {% for idea in ideas %}
     <li class="card">
-        <img src="{{ idea.image.url }}" alt="">
+        <div class="card-image">
+            <img src="{{ idea.image.url }}" alt="">
+            <button class="star" type="button" data-url="{% url 'idea_star' idea.pk %}" aria-label="찜하기" aria-pressed="{% if idea.pk in starred_ids %}true{% else %}false{% endif %}">★</button>
+        </div>
         <div class="card-body">
             <a class="card-title" href="{% url 'idea_detail' idea.pk %}">{{ idea.title }}</a>
-            <p><span class="label">관심도</span> {{ idea.interest }}</p>
+            <div class="interest" data-url="{% url 'idea_interest' idea.pk %}">
+                <span class="label">관심도</span>
+                <button type="button" data-action="down" aria-label="관심도 내리기">-</button>
+                <span class="interest-value">{{ idea.interest }}</span>
+                <button type="button" data-action="up" aria-label="관심도 올리기">+</button>
+            </div>
         </div>
     </li>
     {% endfor %}

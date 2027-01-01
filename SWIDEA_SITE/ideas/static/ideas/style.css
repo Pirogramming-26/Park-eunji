@@ -151,3 +151,57 @@ main {
 .text-button:hover {
     text-decoration: underline;
 }
+
+.card-image {
+    position: relative;
+}
+
+.star {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-text-stroke: 1.5px #222;
+}
+
+.star[aria-pressed="true"] {
+    color: #ffc107;
+}
+
+.card-image .star {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.detail-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.interest {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.interest button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    cursor: pointer;
+}
+
+.interest-value {
+    min-width: 24px;
+    text-align: center;
+}

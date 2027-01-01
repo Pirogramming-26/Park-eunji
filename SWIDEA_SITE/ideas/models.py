@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -33,3 +34,28 @@ class Idea(models.Model):
     class Meta:
         verbose_name = '아이디어'
         verbose_name_plural = '아이디어'
+
+
+class IdeaStar(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='stars',
+        verbose_name='사용자',
+    )
+    idea = models.ForeignKey(
+        Idea,
+        on_delete=models.CASCADE,
+        related_name='stars',
+        verbose_name='아이디어',
+    )
+
+    def __str__(self):
+        return f'{self.user} - {self.idea}'
+
+    class Meta:
+        verbose_name = '찜'
+        verbose_name_plural = '찜'
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'idea'], name='unique_idea_star'),
+        ]
