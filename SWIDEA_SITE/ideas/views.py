@@ -1,5 +1,5 @@
 from django.contrib.auth.decorators import login_required
-from django.db.models import Count, F
+from django.db.models import Count, F, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -17,12 +17,15 @@ SORT_FIELDS = {
 
 def idea_list(request):
     sort = request.GET.get('sort', 'latest')
+    q = request.GET.get('q', '').strip()
     ideas = Idea.objects.annotate(star_count=Count('stars'))
+    if q:
+        ideas = ideas.filter(Q(title__icontains=q) | Q(devtool__name__icontains=q))
     ideas = ideas.order_by(SORT_FIELDS.get(sort, '-pk'), '-pk')
     starred_ids = []
     if request.user.is_authenticated:
         starred_ids = request.user.stars.values_list('idea_id', flat=True)
-    context = {'ideas': ideas, 'starred_ids': starred_ids, 'sort': sort}
+    context = {'ideas': ideas, 'starred_ids': starred_ids, 'sort': sort, 'q': q}
     return render(request, 'ideas/idea_list.html', context)
 
 

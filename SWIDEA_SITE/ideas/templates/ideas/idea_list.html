@@ -10,6 +10,8 @@
         <option value="name" {% if sort == 'name' %}selected{% endif %}>이름순</option>
         <option value="star" {% if sort == 'star' %}selected{% endif %}>찜하기순</option>
     </select>
+    <input type="search" name="q" value="{{ q }}" placeholder="제목 또는 개발툴" aria-label="검색">
+    <button type="submit">검색</button>
 </form>
 {% if ideas %}
 <ul class="cards">
@@ -32,6 +34,6 @@
     {% endfor %}
 </ul>
 {% else %}
-<p>등록된 아이디어가 없습니다.</p>
+<p>{% if q %}검색 결과가 없습니다.{% else %}등록된 아이디어가 없습니다.{% endif %}</p>
 {% endif %}
 {% endblock %}
