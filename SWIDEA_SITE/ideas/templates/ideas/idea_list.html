@@ -1,0 +1,39 @@
+{% extends 'ideas/base.html' %}
+
+{% block content %}
+<h1>아이디어 목록</h1>
+<form class="sort" method="get">
+    <label for="sort">정렬</label>
+    <select id="sort" name="sort" autocomplete="off" onchange="this.form.submit()">
+        <option value="latest" {% if sort == 'latest' %}selected{% endif %}>최신순</option>
+        <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>등록순</option>
+        <option value="name" {% if sort == 'name' %}selected{% endif %}>이름순</option>
+        <option value="star" {% if sort == 'star' %}selected{% endif %}>찜하기순</option>
+    </select>
+    <input type="search" name="q" value="{{ q }}" placeholder="제목 또는 개발툴" aria-label="검색">
+    <button type="submit">검색</button>
+</form>
+{% if ideas %}
+<ul class="cards">
+    {% for idea in ideas %}
+    <li class="card">
+        <div class="card-image">
+            <img src="{{ idea.image.url }}" alt="">
+            <button class="star" type="button" data-url="{% url 'idea_star' idea.pk %}" aria-label="찜하기" aria-pressed="{% if idea.pk in starred_ids %}true{% else %}false{% endif %}">★</button>
+        </div>
+        <div class="card-body">
+            <a class="card-title" href="{% url 'idea_detail' idea.pk %}">{{ idea.title }}</a>
+            <div class="interest" data-url="{% url 'idea_interest' idea.pk %}">
+                <span class="label">관심도</span>
+                <button type="button" data-action="down" aria-label="관심도 내리기">-</button>
+                <span class="interest-value">{{ idea.interest }}</span>
+                <button type="button" data-action="up" aria-label="관심도 올리기">+</button>
+            </div>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>{% if q %}검색 결과가 없습니다.{% else %}등록된 아이디어가 없습니다.{% endif %}</p>
+{% endif %}
+{% endblock %}
